@@ -122,26 +122,34 @@ function initHeroScene() {
         intro.from(accents, { opacity: 0, scale: 0.9, duration: 0.5, stagger: 0.06 }, 0.3);
     }
 
-    // Scrub while pinned — word lighting, grow, scatter exit
+    // Short pin only — long +=160% forced empty scroll before the page moved.
+    // Touch: no pin (parallax on leave is enough). Desktop: brief scrub exit.
+    if (isCoarse) {
+        if (leadWords.length) {
+            leadWords.forEach((word) => word.classList.add('is-lit'));
+        }
+        return;
+    }
+
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: scene,
             start: 'top top',
-            end: '+=160%',
+            end: '+=42%',
             pin: true,
-            scrub: isCoarse ? 0.6 : 1.1,
+            scrub: 0.45,
             anticipatePin: 1,
         },
     });
 
     if (leadWords.length) {
         leadWords.forEach((word, i) => {
-            tl.call(() => word.classList.add('is-lit'), null, 0.08 + i * 0.04);
+            tl.call(() => word.classList.add('is-lit'), null, 0.04 + i * 0.025);
         });
     }
 
     if (portrait) {
-        tl.fromTo(portrait, { scale: 1 }, { scale: 1.08, duration: 0.45, ease: 'none' }, 0.2);
+        tl.fromTo(portrait, { scale: 1 }, { scale: 1.05, duration: 0.35, ease: 'none' }, 0.1);
     }
 
     if (companions.length) {
@@ -159,24 +167,24 @@ function initHeroScene() {
                     x: s.x * intensity,
                     y: s.y * intensity,
                     opacity: 0,
-                    duration: 0.3,
+                    duration: 0.22,
                     ease: 'power2.in',
                 },
-                0.65,
+                0.45,
             );
         });
     }
 
     if (accents.length) {
-        tl.to(accents, { opacity: 0, scale: 0.85, duration: 0.25, stagger: 0.03 }, 0.68);
+        tl.to(accents, { opacity: 0, scale: 0.85, duration: 0.2, stagger: 0.02 }, 0.48);
     }
 
     if (titleWords.length) {
-        tl.to(titleWords, { opacity: 0.4, y: -18, duration: 0.3, stagger: 0.01 }, 0.72);
+        tl.to(titleWords, { opacity: 0.4, y: -14, duration: 0.22, stagger: 0.01 }, 0.52);
     }
 
     if (lead) {
-        tl.to(lead, { opacity: 0.45, duration: 0.25 }, 0.75);
+        tl.to(lead, { opacity: 0.45, duration: 0.18 }, 0.55);
     }
 }
 
