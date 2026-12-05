@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\PublicImage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Support\PublicImage;
 
 class PersonalProject extends Model
 {

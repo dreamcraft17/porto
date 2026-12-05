@@ -3,8 +3,8 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PortfolioController;
 use App\Support\PublicImage;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
